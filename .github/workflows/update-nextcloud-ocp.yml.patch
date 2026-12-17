@@ -26,3 +26,12 @@ index 0852cc2..6adf6c5 100644
          run: |
            if [[ ! -f .github/workflows/block-merge-freeze.yml ]]; then
              echo 'No block-merge-freeze workflow, continuing'
+@@ -113,7 +111,7 @@ jobs:
+         if: steps.freeze.outputs.active != 'true'
+         env:
+           USE_COMPOSER_BIN: ${{ steps.check_composer_bin.outputs.files_exists }}
+-          BRANCH_NAME: ${{ matrix.branches }}
++          BRANCH_NAME: ${{ matrix.server || matrix.branches }}
+         run: |
+           COMPOSER_CMD='composer'
+           if [[ "$USE_COMPOSER_BIN" == 'true' ]]; then

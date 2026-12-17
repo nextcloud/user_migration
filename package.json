@@ -1,6 +1,6 @@
 {
   "name": "user_migration",
-  "version": "10.6.0-dev.0",
+  "version": "10.6.0",
   "private": true,
   "homepage": "https://github.com/nextcloud/user_migration",
   "bugs": {

@@ -24,6 +24,7 @@ use OCP\Cache\CappedMemoryCache;
 use OCP\Config\Exceptions\UnknownKeyException;
 use OCP\Config\IUserConfig;
 use OCP\Config\ValueType;
+use OCP\DB\Exception;
 use OCP\EventDispatcher\IEventDispatcher;
 use OCP\Files\File;
 use OCP\Files\IRootFolder;
@@ -540,14 +541,23 @@ class UserMigrationService {
 	 * @throws UserMigrationException
 	 */
 	public function queueExportJob(IUser $user, array $migrators): void {
+		$userExport = new UserExport();
+		$userExport->setSourceUser($user->getUID());
+		$userExport->setMigratorsArray($migrators);
+		$userExport->setStatus(UserExport::STATUS_WAITING);
+
 		try {
-			$userExport = new UserExport();
-			$userExport->setSourceUser($user->getUID());
-			$userExport->setMigratorsArray($migrators);
-			$userExport->setStatus(UserExport::STATUS_WAITING);
 			/** @var UserExport $userExport */
 			$userExport = $this->exportMapper->insert($userExport);
+		} catch (Exception $e) {
+			if ($e->getReason() === Exception::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
+				// A concurrent request already queued an export for this user
+				return;
+			}
+			throw new UserMigrationException('Error queueing export job', 0, $e);
+		}
 
+		try {
 			$this->jobList->add(UserExportJob::class, [
 				'id' => $userExport->getId(),
 			]);
@@ -566,18 +576,27 @@ class UserMigrationService {
 			$this->getMigrators(),
 		);
 
+		$userImport = new UserImport();
+		$userImport->setAuthor($author->getUID());
+		$userImport->setTargetUser($targetUser->getUID());
+		// Path is relative to the author folder
+		$userImport->setPath($path);
+		// All available migrators are added as migrator selection for import is not allowed for now
+		$userImport->setMigratorsArray($availableMigrators);
+		$userImport->setStatus(UserImport::STATUS_WAITING);
+
 		try {
-			$userImport = new UserImport();
-			$userImport->setAuthor($author->getUID());
-			$userImport->setTargetUser($targetUser->getUID());
-			// Path is relative to the author folder
-			$userImport->setPath($path);
-			// All available migrators are added as migrator selection for import is not allowed for now
-			$userImport->setMigratorsArray($availableMigrators);
-			$userImport->setStatus(UserImport::STATUS_WAITING);
 			/** @var UserImport $userImport */
 			$userImport = $this->importMapper->insert($userImport);
+		} catch (Exception $e) {
+			if ($e->getReason() === Exception::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
+				// A concurrent request already queued an import for this user
+				return;
+			}
+			throw new UserMigrationException('Error queueing import job', 0, $e);
+		}
 
+		try {
 			$this->jobList->add(UserImportJob::class, [
 				'id' => $userImport->getId(),
 			]);

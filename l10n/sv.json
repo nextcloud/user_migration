@@ -1,6 +1,6 @@
 { "translations": {
     "Files" : "Filer",
-    "Files owned by you including versions, comments, collaborative tags, and favorites (versions may expire during export if you are low on storage space)" : "Filer som du äger, inklusive versioner, kommentarer, samarbetsmarkeringar och favoriter (versioner kan förfalla under exporten om lagringsutrymmet börjar ta slut)",
+    "Files owned by you including versions, comments, collaborative tags, and favorites (versions may expire during export if you are low on storage space)" : "Filer som du äger, inklusive versioner, kommentarer, gemensamma taggar och favoriter (versioner kan förfalla under exporten om lagringsutrymmet är knappt)",
     "User migration" : "Användarmigrering",
     "User export failed" : "Användarexporten misslyckades",
     "Your export of {user} failed." : "Exporten av {user} misslyckades.",

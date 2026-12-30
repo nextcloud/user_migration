@@ -23,7 +23,7 @@
     "Export" : "Exporta",
     "Please select the data you want to export" : "Seleccioneu les dades que voleu exportar",
     "User information and settings" : "Informació i paràmetres de l'usuari",
-    "Basic user information including user ID and display name as well as your settings" : "Informació bàsica de l'usuari, inclosos l'identificador d'usuari i el nom de visualització, així com els vostres paràmetres",
+    "Basic user information including user ID and display name as well as your settings" : "Informació bàsica de l'usuari, inclosos l'identificador d'usuari i el nom visible, així com els vostres paràmetres",
     "Show export status" : "Mostra l'estat de l'exportació",
     "Show status" : "Mostra l'estat",
     "Cancel export" : "Cancel·la l'exportació",

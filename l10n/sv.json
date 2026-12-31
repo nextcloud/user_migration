@@ -22,7 +22,7 @@
     "Please do not use your account while exporting." : "Använd inte kontot medan exporten pågår.",
     "Export" : "Exportera",
     "Please select the data you want to export" : "Välj vilka data du vill exportera",
-    "User information and settings" : "Användarinformation och inställningar",
+    "User information and settings" : "Användaruppgifter och inställningar",
     "Basic user information including user ID and display name as well as your settings" : "Grundläggande användarinformation inklusive användar-ID och visningsnamn samt dina inställningar",
     "Show export status" : "Visa exportstatus",
     "Show status" : "Visa status",
@@ -30,7 +30,7 @@
     "Cancel" : "Avbryt",
     "Export your data" : "Exportera dina data",
     "Estimated size: {estimatedSizeWithUnits}" : "Uppskattad storlek: {estimatedSizeWithUnits}",
-    "Close export status" : "Stäng exportstatus",
+    "Close export status" : "Stäng exportstatusen",
     "Close" : "Stäng",
     "Choose a file to import" : "Välj en fil att importera",
     "Import queued" : "Importen har köats",
@@ -43,6 +43,6 @@
     "Show import status" : "Visa importstatus",
     "Cancel import" : "Avbryt import",
     "Import your data" : "Importera dina data",
-    "Close import status" : "Stäng importstatus"
+    "Close import status" : "Stäng importstatusen"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }
